@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An interactive light switch demo with color options and blinking modes"
+    />
+    <title>Light On and Off</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body data-color="cool" data-mode="steady">
+    <div class="light">
+      <div class="wire"></div>
+      <div class="bulb">
+        <span class="filament"></span>
+        <span class="filament"></span>
+      </div>
+      <div class="switch">
+        <button
+          class="btn"
+          aria-label="Toggle light"
+          aria-pressed="false"
+        ></button>
+      </div>
+    </div>
+
+    <!-- Color picker -->
+    <div class="palette" role="group" aria-label="Bulb color">
+      <button class="swatch" data-color="cool" aria-label="Cool white"></button>
+      <button class="swatch" data-color="warm" aria-label="Warm light"></button>
+      <button class="swatch" data-color="red" aria-label="Red light"></button>
+      <button
+        class="swatch"
+        data-color="green"
+        aria-label="Green light"
+      ></button>
+      <button class="swatch" data-color="blue" aria-label="Blue light"></button>
+      <button
+        class="swatch"
+        data-color="purple"
+        aria-label="Purple light"
+      ></button>
+    </div>
+
+    <!-- Mode picker -->
+    <div class="modes" role="group" aria-label="Light mode">
+      <button class="mode-btn" data-mode="steady" aria-label="Steady">
+        Steady
+      </button>
+      <button class="mode-btn" data-mode="blink" aria-label="Blink">
+        Blink
+      </button>
+      <button class="mode-btn" data-mode="pulse" aria-label="Pulse">
+        Pulse
+      </button>
+      <button class="mode-btn" data-mode="strobe" aria-label="Strobe">
+        Strobe
+      </button>
+      <button class="mode-btn" data-mode="disco" aria-label="Disco">
+        Disco
+      </button>
+    </div>
+
+    <audio id="audio" preload="auto">
+      <source
+        src="https://www.fesliyanstudios.com/play-mp3/387"
+        type="audio/mpeg"
+      />
+    </audio>
+  </body>
+</html>
