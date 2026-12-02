@@ -1,0 +1,226 @@
+@import url("https://fonts.googleapis.com/css?family=Muli&display=swap");
+
+/* ============================================
+   DESIGN TOKENS (change these to re-theme)
+   ============================================ */
+:root {
+  --bg-color: steelblue;
+  --accent-color: lightblue;
+  --text-color: #ffffff;
+
+  --input-bg: rgba(255, 255, 255, 0.08);
+  --input-border: rgba(255, 255, 255, 0.25);
+
+  --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.15);
+  --shadow-lift: 0 12px 28px rgba(0, 0, 0, 0.25);
+  --shadow-inner: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+
+  --radius-pill: 999px;
+  --radius-card: 24px;
+
+  --speed: 0.3s;
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+   BASE / RESET
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Muli", sans-serif;
+}
+
+/* ============================================
+   CARD CONTAINER
+   ============================================ */
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 40px;
+
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  backdrop-filter: blur(6px);
+}
+
+.container h1 {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.container a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.container a:hover,
+.container a:focus {
+  text-decoration: underline;
+}
+
+/* ============================================
+   FORM FIELD WRAPPER
+   ============================================ */
+.form-control {
+  position: relative;
+  width: 100%;
+  margin: 20px 0 40px;
+}
+
+/* ============================================
+   INPUT FIELD (pill shaped + soft shadow)
+   ============================================ */
+.form-control input {
+  display: block;
+  width: 100%;
+  padding: 15px 22px;
+
+  background-color: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: var(--radius-pill);
+  box-shadow:
+    var(--shadow-inner),
+    0 4px 12px rgba(0, 0, 0, 0.12);
+
+  font-size: 18px;
+  color: var(--text-color);
+
+  transition:
+    border-color var(--speed) ease,
+    box-shadow var(--speed) ease,
+    background-color var(--speed) ease;
+}
+
+/* Hide the placeholder text but keep the attribute for :placeholder-shown */
+.form-control input::placeholder {
+  color: transparent;
+}
+
+/* Focused or filled state */
+.form-control input:focus,
+.form-control input:valid {
+  outline: 0;
+  border-color: var(--accent-color);
+  box-shadow:
+    var(--shadow-inner),
+    0 0 0 4px rgba(173, 216, 230, 0.25),
+    0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Stop Chrome's yellow autofill background */
+.form-control input:-webkit-autofill,
+.form-control input:-webkit-autofill:hover,
+.form-control input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-color);
+  -webkit-box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.4) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ============================================
+   ANIMATED LABEL
+   ============================================ */
+.form-control label {
+  position: absolute;
+  top: 50%;
+  left: 22px;
+  transform: translateY(-50%);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Each letter is a span so we can stagger its animation */
+.form-control label span {
+  display: inline-block;
+  min-width: 5px;
+  font-size: 18px;
+
+  transition: var(--speed) var(--ease-bounce);
+  will-change: transform;
+}
+
+/* Float the letters up when input is focused or has value */
+.form-control input:focus + label span,
+.form-control input:valid + label span {
+  color: var(--accent-color);
+  transform: translateY(-40px);
+}
+
+/* ============================================
+   BUTTON (pill shaped + soft shadow)
+   ============================================ */
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 15px;
+
+  background: var(--accent-color);
+  color: #000;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+
+  border: 0;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+
+  transition:
+    transform var(--speed) ease,
+    box-shadow var(--speed) ease,
+    background-color var(--speed) ease;
+}
+
+.btn:hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ============================================
+   FOOTER TEXT
+   ============================================ */
+.text {
+  margin-top: 30px;
+  text-align: center;
+}
+
+/* ============================================
+   ACCESSIBILITY: honor reduced-motion preference
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .form-control label span,
+  .btn {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

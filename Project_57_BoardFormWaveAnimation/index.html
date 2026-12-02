@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Login form with animated wave labels" />
+    <title>Form Input Wave</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Please Login</h1>
+
+      <form action="/login" method="POST">
+        <!-- Email field -->
+        <div class="form-control">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder=" "
+            required
+            autocomplete="email"
+          />
+          <label for="email">Email</label>
+        </div>
+
+        <!-- Password field -->
+        <div class="form-control">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder=" "
+            required
+            autocomplete="current-password"
+            minlength="6"
+          />
+          <label for="password">Password</label>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+
+        <p class="text">
+          Don't have an account? <a href="/register">Register</a>
+        </p>
+      </form>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
