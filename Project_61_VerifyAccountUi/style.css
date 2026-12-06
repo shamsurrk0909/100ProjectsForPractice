@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* Clean, flat, light-gray background (No blur/gradient) */
+  background-color: #f3f4f6;
+  font-family: "Inter", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  background-color: #ffffff;
+  /* Minimal, crisp border and subtle shadow */
+  border: 1px solid #e5e7eb;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border-radius: 16px;
+  padding: 40px 50px;
+  max-width: 800px;
+  text-align: center;
+}
+
+h2 {
+  color: #111827;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.subtitle strong {
+  color: #374151;
+}
+
+.code-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.code {
+  caret-color: transparent;
+  border-radius: 12px;
+  font-size: 3rem;
+  height: 90px;
+  width: 70px;
+  border: 2px solid #d1d5db;
+  background-color: #f9fafb;
+  text-align: center;
+  font-weight: 600;
+  color: #111827;
+  transition: all 0.2s ease;
+  -moz-appearance: textfield;
+}
+
+.code::-webkit-outer-spin-button,
+.code::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Blue focus state that doesn't look blurry */
+.code:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  transform: translateY(-2px);
+}
+
+/* When the box is filled */
+.code:valid {
+  border-color: #3b82f6;
+  background-color: #ffffff;
+  color: #1d4ed8;
+}
+
+.info {
+  background-color: #f3f4f6;
+  display: inline-block;
+  padding: 12px 20px;
+  line-height: 1.5;
+  max-width: 400px;
+  color: #6b7280;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 700px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  .code-container {
+    gap: 8px;
+  }
+
+  .code {
+    font-size: 2rem;
+    height: 65px;
+    width: 45px;
+  }
+}
+
+@media (max-width: 400px) {
+  .code {
+    height: 55px;
+    width: 38px;
+    font-size: 1.5rem;
+    border-radius: 8px;
+  }
+  .code-container {
+    gap: 5px;
+  }
+}
