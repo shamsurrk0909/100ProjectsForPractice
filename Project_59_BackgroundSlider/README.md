@@ -2,6 +2,9 @@
 
 An interactive image slider with a synced full-screen background. Built with vanilla HTML, CSS, and JavaScript.
 
+![Preview 1](preview1.png)
+![Preview 2](preview2.png)
+
 ## ✨ Features
 
 - 🖱️ **Click Navigation:** Use the left and right arrows to navigate.
