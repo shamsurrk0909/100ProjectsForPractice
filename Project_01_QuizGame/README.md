@@ -53,7 +53,7 @@ Project-01_QuizGame/
 
 ---
 
-## 🚀 How to Run
+## 🚀 How to Run the App
 
 ### Option 1: Run Locally
 
