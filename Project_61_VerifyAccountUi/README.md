@@ -12,6 +12,6 @@ A modern, responsive 6-digit verification code input screen. Built with vanilla 
 - ⌨️ **Smart Navigation:** Auto-advances to the next box on type, and moves back on `Backspace` (with boundary checks to prevent crashes).
 - ♿ **Accessible:** Includes focus rings and disabled auto-zoom on iOS.
 
-## 🚀 Usage
+## 🚀 Usage of the App
 
 Just open `index.html` in your browser. No build tools required.
